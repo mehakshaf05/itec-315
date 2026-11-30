@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app2/data/questions.dart';
 import 'package:quiz_app2/questions_screen.dart';
 import 'package:quiz_app2/start_screen.dart';
 
@@ -12,23 +13,35 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
-  Widget? activeScreen; // ? = can start as null
+  List<String> selectedAnswers = []; 
+  Widget? activeScreen;
 
   @override
   void initState() {
-    
     activeScreen = StartScreen(switchScreen);
     super.initState();
   }
 
   void switchScreen() {
     setState(() {
-      activeScreen = const QuestionsScreen();
+      activeScreen = QuestionsScreen(onSelectAnswer: chooseAnswer);
     });
   }
 
+  void chooseAnswer(String answer) {
+    selectedAnswers.add(answer);
+
+    if (selectedAnswers.length == questions.length) {
+     
+      setState(() {
+        selectedAnswers = [];
+        activeScreen = StartScreen(switchScreen);
+      });
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return activeScreen!;
   }
 }
