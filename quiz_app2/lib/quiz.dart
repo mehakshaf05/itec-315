@@ -16,8 +16,7 @@ class _QuizState extends State<Quiz> {
 
   @override
   void initState() {
-    // Set the first screen here, because switchScreen doesn't exist yet
-    // when the variables at the top are created
+    
     activeScreen = StartScreen(switchScreen);
     super.initState();
   }
