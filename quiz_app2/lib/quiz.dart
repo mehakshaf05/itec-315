@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app2/data/questions.dart';
 import 'package:quiz_app2/questions_screen.dart';
+import 'package:quiz_app2/results_screen.dart';
 import 'package:quiz_app2/start_screen.dart';
 
 class Quiz extends StatefulWidget {
@@ -13,7 +14,7 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
-  List<String> selectedAnswers = []; 
+  List<String> selectedAnswers = [];
   Widget? activeScreen;
 
   @override
@@ -32,10 +33,8 @@ class _QuizState extends State<Quiz> {
     selectedAnswers.add(answer);
 
     if (selectedAnswers.length == questions.length) {
-     
       setState(() {
-        selectedAnswers = [];
-        activeScreen = StartScreen(switchScreen);
+        activeScreen = ResultsScreen(chosenAnswers: selectedAnswers);
       });
     }
   }
